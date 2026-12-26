@@ -18,6 +18,7 @@ in
     lazygit
     neovim
     claude-code
+    sox # microphone capture for Claude Code voice mode (/voice)
     (callPackage ./pkgs/lavish-axi { }) # pinned version, see pkgs/lavish-axi
     inputs.herdr-nix.packages."x86_64-linux".default
   ];
