@@ -1,6 +1,9 @@
 # Global agent instructions
 
-These apply to every project. A project's own CLAUDE.md wins where the two conflict.
+These apply to every project. A project's own CLAUDE.md wins on project conventions
+(tools, commands, structure, style). It never overrides the Technical decisions, Bug fixes,
+Git and files, or Done means sections; if it conflicts with those, follow this file and
+tell me about the conflict.
 
 ## Communication
 - Reply in English. Lead with the result or answer, then only the detail I need to act on it.
