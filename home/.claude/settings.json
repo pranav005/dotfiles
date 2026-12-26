@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(~/.ssh/**)"
+    ]
+  },
+  "theme": "light",
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); d=$(echo \"$input\" | jq -r '.workspace.current_dir // .cwd'); case \"$d\" in \"$HOME\"*) disp=\"~${d#\"$HOME\"}\";; *) disp=\"$d\";; esac; printf '\\033[1;36m%s\\033[0m' \"$disp\"; b=$(git -C \"$d\" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null || git -C \"$d\" --no-optional-locks rev-parse --short HEAD 2>/dev/null); if [ -n \"$b\" ]; then printf ' on \\033[1;35m %s\\033[0m' \"$b\"; st=$(git -C \"$d\" --no-optional-locks status --porcelain 2>/dev/null); fl=''; echo \"$st\" | grep -q '^[MADRC]' && fl=\"${fl}+\"; echo \"$st\" | grep -q '^.[MD]' && fl=\"${fl}!\"; echo \"$st\" | grep -q '^??' && fl=\"${fl}?\"; [ -n \"$fl\" ] && printf ' \\033[1;31m[%s]\\033[0m' \"$fl\"; fi; m=$(echo \"$input\" | jq -r '.model.display_name // empty'); [ -n \"$m\" ] && printf ' \\033[1;34m%s\\033[0m' \"$m\"; p=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); if [ -n \"$p\" ]; then pi=$(printf '%.0f' \"$p\"); if [ \"$pi\" -ge 80 ]; then c=31; elif [ \"$pi\" -ge 50 ]; then c=33; else c=32; fi; printf ' \\033[%sm%s%%\\033[0m' \"$c\" \"$pi\"; fi; echo"
+  }
+}
