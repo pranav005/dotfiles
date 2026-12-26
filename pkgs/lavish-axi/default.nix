@@ -2,7 +2,8 @@
 # prebuilt npm release. Only runtime dependencies are installed, pinned by the
 # vendored package-lock.json.
 #
-# To update: run ./update.sh <version> in this directory, then rebuild.
+# To update: bump version, regenerate package-lock.json from the new release's
+# package.json with devDependencies and scripts removed, and refresh both hashes.
 { lib, buildNpmPackage, fetchurl, jq, nodejs }:
 
 buildNpmPackage rec {
