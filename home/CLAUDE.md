@@ -28,6 +28,12 @@ These apply to every project. A project's own CLAUDE.md wins where the two confl
 - Prefer the simplest design that fully solves today's problem. Add abstraction or scaling work only for a need that exists now, or one I have named.
 - Fix root causes. Never make a check pass by skipping tests, loosening assertions, suppressing errors, or hardcoding expected values.
 
+## Plans and design choices
+- When I ask you to design an application, plan a feature, or propose changes that have more than one reasonable approach, present it as a Lavish artifact (the /lavish skill), not as long text in chat.
+- Show the approaches as side-by-side options I can choose from in the Lavish editor, each with its trade-offs, and wait for my choice before building.
+- Keep the chat reply short: say what the artifact covers and what decision you need from me.
+- Quick questions with a single answer and routine code changes stay in chat.
+
 ## Bug fixes
 - Reproduce the bug before changing code, as close as practical to how the user hits it: browser for UI, real request for APIs, real command for CLIs.
 - Confirm the same reproduction passes after the fix, and add a regression test if the project has a test suite.
