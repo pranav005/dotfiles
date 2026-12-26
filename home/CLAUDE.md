@@ -48,3 +48,9 @@ These apply to every project. A project's own CLAUDE.md wins where the two confl
 - The project's existing lint, type checks, and relevant tests pass, or you have told me exactly which do not and why.
 - The final message covers what changed, anything I must do myself, and any unrelated issues you found.
 
+## Memory
+- This file (~/github/dotfiles/home/CLAUDE.md, linked to ~/.claude/CLAUDE.md) is your only persistent memory.
+- Never edit it on your own judgment. If a correction or preference looks like a lasting rule, propose the exact line and section, and edit only after I approve it.
+- When I explicitly ask you to remember something, show me the exact line before adding it.
+- Do not write memories anywhere else, such as ~/.claude/projects/*/memory/.
+
