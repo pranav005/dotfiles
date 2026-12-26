@@ -18,6 +18,7 @@ in
     lazygit
     neovim
     claude-code
+    jdk21 # Java projects (e.g. telco); Maven comes from each project's ./mvnw
     sox # microphone capture for Claude Code voice mode (/voice)
     (callPackage ./pkgs/lavish-axi { }) # pinned version, see pkgs/lavish-axi
     inputs.herdr-nix.packages."x86_64-linux".default
@@ -36,6 +37,22 @@ programs.zsh = {
       fi
 
       bindkey '^f' autosuggest-accept
+
+      # proj [repo]: open a project from ~/github in VS Code (WSL), cloning it first if needed.
+      # repo can be a name (your account), owner/name, or a GitHub URL. No argument: pick with fzf.
+      proj() {
+        local name dir
+        if [ -z "$1" ]; then
+          name=$(ls ~/github | fzf --prompt='project> ') || return
+        else
+          name=''${1%/}; name=''${name%.git}; name=''${name##*/}
+        fi
+        dir=~/github/$name
+        if [ ! -d "$dir" ]; then
+          gh repo clone "$1" "$dir" || return
+        fi
+        cd "$dir" && code .
+      }
     '';
     shellAliases = {
       ".." = "cd ..";
