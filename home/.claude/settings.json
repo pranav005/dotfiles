@@ -4,6 +4,7 @@
     "commit": "",
     "pr": ""
   },
+  "autoMemoryEnabled": false,
   "env": {
     "DISABLE_AUTOUPDATER": "1"
   },
