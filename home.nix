@@ -18,6 +18,7 @@ in
     lazygit
     neovim
     claude-code
+    (callPackage ./pkgs/lavish-axi { }) # pinned; update with pkgs/lavish-axi/update.sh
     inputs.herdr-nix.packages."x86_64-linux".default
   ];
 
@@ -61,6 +62,9 @@ programs.zsh = {
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/CLAUDE.md";
+  # Lavish skill (github.com/kunchenguid/lavish-axi), available in every project
+  home.file.".claude/skills/lavish".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/skills/lavish";
 
   programs.home-manager.enable = true;
 }

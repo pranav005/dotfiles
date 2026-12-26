@@ -6,7 +6,8 @@
   },
   "autoMemoryEnabled": false,
   "env": {
-    "DISABLE_AUTOUPDATER": "1"
+    "DISABLE_AUTOUPDATER": "1",
+    "LAVISH_AXI_TELEMETRY": "0"
   },
   "permissions": {
     "deny": [
