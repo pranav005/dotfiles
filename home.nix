@@ -60,7 +60,7 @@ programs.zsh = {
   home.file.".claude/settings.json".source = 
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
   home.file.".claude/CLAUDE.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/CLAUDE.md";
 
   programs.home-manager.enable = true;
 }
