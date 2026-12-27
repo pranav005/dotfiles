@@ -25,6 +25,7 @@ in
     (callPackage ./pkgs/lavish-axi { }) # pinned version, see pkgs/lavish-axi
     inputs.herdr-nix.packages."x86_64-linux".default
     no-mistakes # pinned by flake.lock; see home.activation.noMistakes
+    inputs.treehouse.packages.${pkgs.stdenv.hostPlatform.system}.default # pinned by flake.lock
   ];
 
 programs.zsh = {
@@ -93,6 +94,9 @@ programs.zsh = {
   # Lavish skill (github.com/kunchenguid/lavish-axi), available in every project
   home.file.".claude/skills/lavish".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/skills/lavish";
+  # treehouse skill (written here; upstream ships none), available in every project
+  home.file.".claude/skills/treehouse".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/skills/treehouse";
 
   # Turn off no-mistakes' anonymous usage counts for the CLI. The daemon runs
   # from systemd and does not read this, see home.activation.noMistakes.

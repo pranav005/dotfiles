@@ -15,6 +15,10 @@
     # no-mistakes (github.com/kunchenguid/no-mistakes): pinned by flake.lock.
     # Not following our nixpkgs: it is built and tested against nixpkgs-unstable.
     no-mistakes.url = "github:kunchenguid/no-mistakes";
+
+    # treehouse (github.com/kunchenguid/treehouse): pinned by flake.lock.
+    treehouse.url = "github:kunchenguid/treehouse";
+    treehouse.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs@{ self, nix-darwin, home-manager, nixpkgs, ...}: {
