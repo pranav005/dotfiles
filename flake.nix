@@ -11,6 +11,10 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     herdr-nix.url = "github:herdrdev/herdr-nix";
+
+    # no-mistakes (github.com/kunchenguid/no-mistakes): pinned by flake.lock.
+    # Not following our nixpkgs: it is built and tested against nixpkgs-unstable.
+    no-mistakes.url = "github:kunchenguid/no-mistakes";
   };
 
   outputs = inputs@{ self, nix-darwin, home-manager, nixpkgs, ...}: {

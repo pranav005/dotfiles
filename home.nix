@@ -1,7 +1,8 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/github/dotfiles";
+  no-mistakes = inputs.no-mistakes.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   home.username = "asus";
@@ -22,6 +23,7 @@ in
     sox # microphone capture for Claude Code voice mode (/voice)
     (callPackage ./pkgs/lavish-axi { }) # pinned version, see pkgs/lavish-axi
     inputs.herdr-nix.packages."x86_64-linux".default
+    no-mistakes # pinned by flake.lock; see home.activation.noMistakes
   ];
 
 programs.zsh = {
@@ -90,6 +92,20 @@ programs.zsh = {
   # Lavish skill (github.com/kunchenguid/lavish-axi), available in every project
   home.file.".claude/skills/lavish".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/skills/lavish";
+
+  # no-mistakes keeps its /no-mistakes skill in the binary and `no-mistakes init`
+  # rewrites it, so install it from the pinned binary (writable, always the same
+  # version) instead of linking a read-only copy. A running daemon keeps the old
+  # store path until restarted, so restart it after an upgrade; --when-idle lets
+  # active pipeline runs finish first. A daemon that is not running is left for
+  # `no-mistakes init` to start.
+  home.activation.noMistakes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    nm=${lib.getExe no-mistakes}
+    run "$nm" skill install
+    if "$nm" daemon status 2>/dev/null | grep -q 'daemon running'; then
+      run "$nm" daemon restart --when-idle
+    fi
+  '';
 
   programs.home-manager.enable = true;
 }
