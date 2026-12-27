@@ -12,6 +12,7 @@ in
   # Add the CLI packages you want installed on Ubuntu here
   home.packages = with pkgs; [
     git
+    gh # GitHub CLI; Ubuntu's apt gh is too old for no-mistakes (needs `gh api --slurp`)
     ripgrep
     fzf
     jq
