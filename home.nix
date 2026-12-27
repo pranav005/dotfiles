@@ -93,17 +93,24 @@ programs.zsh = {
   home.file.".claude/skills/lavish".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/skills/lavish";
 
+  # Turn off no-mistakes' anonymous usage counts for the CLI. The daemon runs
+  # from systemd and does not read this, see home.activation.noMistakes.
+  home.sessionVariables.NO_MISTAKES_TELEMETRY = "0";
+
   # no-mistakes keeps its /no-mistakes skill in the binary and `no-mistakes init`
   # rewrites it, so install it from the pinned binary (writable, always the same
   # version) instead of linking a read-only copy. A running daemon keeps the old
-  # store path until restarted, so restart it after an upgrade; --when-idle lets
-  # active pipeline runs finish first. A daemon that is not running is left for
-  # `no-mistakes init` to start.
+  # store path and environment until restarted, and `daemon restart` also
+  # rewrites its service definition; without --force it leaves active runs alone.
+  # A daemon that is not running is left for `no-mistakes init` to start, which
+  # picks NO_MISTAKES_TELEMETRY up from the shell.
   home.activation.noMistakes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     nm=${lib.getExe no-mistakes}
+    export NO_MISTAKES_TELEMETRY=${config.home.sessionVariables.NO_MISTAKES_TELEMETRY}
     run "$nm" skill install
     if "$nm" daemon status 2>/dev/null | grep -q 'daemon running'; then
-      run "$nm" daemon restart --when-idle
+      run "$nm" daemon restart \
+        || warnEcho "no-mistakes daemon not restarted; run 'no-mistakes daemon restart' when no run is active"
     fi
   '';
 
